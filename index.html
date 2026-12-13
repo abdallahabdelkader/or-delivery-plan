@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly Delivery Plan at Minimum Cost</title>
+<style>
+:root{--ink:#16202b;--blue:#123f5a;--line:#c8d4dc;--soft:#f2f6f8;--pivot:#ffe680;--red:#a3160f;--green:#0f6b4f}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f5;color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:26px 18px 60px}
+header{text-align:center;padding:10px 0 18px;border-bottom:3px solid var(--blue)}
+h1{font-family:Arial,Helvetica,sans-serif;font-size:27px;margin:0 0 6px;color:var(--blue);letter-spacing:.2px}
+.sub{font-size:15px;color:#3d4b57;margin:0 0 8px}
+.names{font-size:15px;margin:2px 0}
+.names span{font-family:"Noto Naskh Arabic","Segoe UI",serif;direction:rtl;unicode-bidi:isolate;font-size:17px}
+.course{font-size:13.5px;color:#5a6a76;margin-top:6px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 2px rgba(20,40,60,.06)}
+h2{font-family:Arial,Helvetica,sans-serif;font-size:16px;color:var(--blue);margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+p{margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{border:1px solid #9fb0bc;padding:6px 8px;text-align:center}
+th{background:#e6edf1;font-family:Arial,Helvetica,sans-serif;font-size:13px}
+td.b{font-weight:bold;background:var(--soft)}
+td.pv{background:var(--pivot);font-weight:bold}
+td.neg{color:var(--red)}
+.eq{font-family:"Courier New",monospace;font-size:14px;background:var(--soft);border-left:4px solid var(--blue);padding:10px 12px;margin:8px 0;white-space:pre-wrap}
+.eq.dual{border-left-color:var(--green)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 12px}
+button{font-family:Arial,Helvetica,sans-serif;font-size:14px;padding:9px 16px;border-radius:7px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--blue)}
+button:disabled{opacity:.45;cursor:default}
+.step{font-family:Arial,Helvetica,sans-serif;font-size:13.5px;color:#4a5a66}
+.note{font-size:14px;margin:6px 0 8px}
+.note b{color:var(--blue)}
+.hint{font-size:13px;color:#5a6a76;margin-top:10px}
+.answer{border:2px solid var(--green);border-radius:10px;padding:14px 16px;background:#f3faf6;margin-top:14px}
+.answer h3{font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--green);margin:0 0 10px}
+.answer table{font-size:14px}
+.big{font-size:16px}
+.hidden{display:none}
+.foot{text-align:center;font-size:12.5px;color:#66757f;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Weekly Delivery Plan at Minimum Cost</h1>
+  <div class="sub">Dual simplex method, solved step by step</div>
+  <div class="names"><span>عبدالله محمد عبدالقادر</span> &nbsp;&middot;&nbsp; <span>مصطفى رأفت عبد العزيز</span></div>
+  <div class="course">Operations Research &nbsp;&middot;&nbsp; Faculty of Computers and Information and Artificial Intelligence, Tanta National University</div>
+</header>
+
+<section>
+  <h2>The problem</h2>
+  <p>A distribution centre supplies three regions. Each week it must move at least <b>81</b> pallets to the North, <b>102</b> to the Centre and <b>165</b> to the South. It has a van, a rigid truck and an articulated truck. The table shows the pallets one trip carries to each region and the cost of one trip in hundred Egyptian pounds.</p>
+  <table>
+    <thead><tr><th>Region</th><th>Van (x<sub>1</sub>)</th><th>Rigid (x<sub>2</sub>)</th><th>Articulated (x<sub>3</sub>)</th><th>Weekly minimum</th></tr></thead>
+    <tbody>
+      <tr><td>North</td><td>2</td><td>3</td><td>5</td><td>81 pallets</td></tr>
+      <tr><td>Centre</td><td>3</td><td>4</td><td>5</td><td>102 pallets</td></tr>
+      <tr><td>South</td><td>4</td><td>7</td><td>9</td><td>165 pallets</td></tr>
+      <tr><td>Cost per trip</td><td>14</td><td>22</td><td>32</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p>How many trips of each kind give every region its minimum at the lowest total cost?</p>
+  <div class="eq">minimise   Z = 14x1 + 22x2 + 32x3
+subject to 2x1 + 3x2 + 5x3  &gt;=  81     (North)
+           3x1 + 4x2 + 5x3  &gt;= 102     (Centre)
+           4x1 + 7x2 + 9x3  &gt;= 165     (South)
+           x1 , x2 , x3 &gt;= 0</div>
+  <div class="eq dual">dual      maximise   W = 81y1 + 102y2 + 165y3
+          2y1 + 3y2 + 4y3  &lt;= 14
+          3y1 + 4y2 + 7y3  &lt;= 22
+          5y1 + 5y2 + 9y3  &lt;= 32
+          y1 , y2 , y3 &gt;= 0</div>
+</section>
+
+<section>
+  <h2>The tableaus</h2>
+  <div class="controls">
+    <button id="next">Next step</button>
+    <button id="all" class="ghost">Show all</button>
+    <button id="reset" class="ghost">Back to the start</button>
+    <span class="step" id="stepLabel"></span>
+  </div>
+  <div id="board"></div>
+  <div class="answer hidden" id="answer"></div>
+  <div class="hint">Every number on this page is worked out in the browser when the page opens, with exact fractions: nothing is typed in by hand and nothing is rounded. Use <i>Next step</i> to walk the method, or <i>Show all</i> to see the four tableaus together.</div>
+</section>
+
+<div class="foot">Delivery plan &middot; dual simplex &middot; exact fractions</div>
+</div>
+
+<script>
+/* ------------------------------------------------------------------ exact fractions */
+function gcd(a, b) { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) { const t = a % b; a = b; b = t; } return a; }
+class Fr {
+  constructor(n, d = 1n) {
+    n = BigInt(n); d = BigInt(d);
+    if (d < 0n) { n = -n; d = -d; }
+    const g = gcd(n, d) || 1n;
+    this.n = n / g; this.d = d / g;
+  }
+  add(o) { return new Fr(this.n * o.d + o.n * this.d, this.d * o.d); }
+  sub(o) { return new Fr(this.n * o.d - o.n * this.d, this.d * o.d); }
+  mul(o) { return new Fr(this.n * o.n, this.d * o.d); }
+  div(o) { return new Fr(this.n * o.d, this.d * o.n); }
+  neg() { return new Fr(-this.n, this.d); }
+  lt(o) { return this.n * o.d < o.n * this.d; }
+  isNeg() { return this.n < 0n; }
+  abs() { return new Fr(this.n < 0n ? -this.n : this.n, this.d); }
+  str() { return this.d === 1n ? String(this.n) : this.n + "/" + this.d; }
+  val() { return Number(this.n) / Number(this.d); }
+}
+const Z = (v) => new Fr(v);
+
+/* ------------------------------------------------------------------ the problem data */
+const A = [[2, 3, 5], [3, 4, 5], [4, 7, 9]];   // pallets per trip: region rows, vehicle columns
+const B = [81, 102, 165];                       // weekly minimum per region
+const C = [14, 22, 32];                         // cost per trip, hundred EGP
+const REG = ["North", "Centre", "South"];
+const VEH = ["van", "rigid truck", "articulated truck"];
+const N = 3, M = 3;
+const COLS = ["x1", "x2", "x3", "s1", "s2", "s3"];
+
+/* ------------------------------------------------------------------ build and solve */
+function start() {
+  const rows = [];
+  for (let i = 0; i < M; i++) {
+    const row = [];
+    for (let j = 0; j < N; j++) row.push(Z(-A[i][j]));
+    for (let k = 0; k < M; k++) row.push(Z(k === i ? 1 : 0));
+    row.push(Z(-B[i]));
+    rows.push(row);
+  }
+  const obj = [];
+  for (let j = 0; j < N; j++) obj.push(Z(C[j]));
+  for (let k = 0; k < M; k++) obj.push(Z(0));
+  obj.push(Z(0));
+  rows.push(obj);
+  return { rows: rows, basis: ["s1", "s2", "s3"] };
+}
+
+function solve() {
+  let { rows, basis } = start();
+  const steps = [{ rows: rows.map(r => r.slice()), basis: basis.slice(), out: null, enter: null, ratios: null }];
+  let guard = 0;
+  while (guard++ < 20) {
+    let out = 0;
+    for (let i = 1; i < M; i++) if (rows[i][rows[i].length - 1].lt(rows[out][rows[out].length - 1])) out = i;
+    if (!rows[out][rows[out].length - 1].isNeg()) break;
+    const cand = [];
+    for (let j = 0; j < N + M; j++) if (rows[out][j].isNeg()) cand.push({ ratio: rows[M][j].div(rows[out][j]).abs(), j: j });
+    if (!cand.length) break;
+    cand.sort((a, b) => a.ratio.lt(b.ratio) ? -1 : (b.ratio.lt(a.ratio) ? 1 : a.j - b.j));
+    const enter = cand[0].j;
+
+    steps[steps.length - 1].out = out;
+    steps[steps.length - 1].enter = enter;
+    steps[steps.length - 1].ratios = cand.map(c => ({ name: COLS[c.j], ratio: c.ratio }));
+
+    const p = rows[out][enter];
+    const pivotRow = rows[out].map(v => v.div(p));
+    for (let i = 0; i <= M; i++) {
+      if (i === out) continue;
+      const f = rows[i][enter];
+      rows[i] = rows[i].map((v, j) => v.sub(f.mul(pivotRow[j])));
+    }
+    rows[out] = pivotRow;
+    basis[out] = COLS[enter];
+    steps.push({ rows: rows.map(r => r.slice()), basis: basis.slice(), out: null, enter: null, ratios: null });
+  }
+
+  /* read the answer off the last tableau */
+  const last = steps[steps.length - 1];
+  const x = [Z(0), Z(0), Z(0)];
+  for (let i = 0; i < M; i++) {
+    const k = COLS.indexOf(last.basis[i]);
+    if (k >= 0 && k < N) x[k] = last.rows[i][last.rows[i].length - 1];
+  }
+  const best = last.rows[M][last.rows[M].length - 1].neg();
+  const duals = [];
+  for (let i = 0; i < M; i++) duals.push(last.rows[M][N + i]);
+  let W = Z(0);
+  for (let i = 0; i < M; i++) W = W.add(duals[i].mul(Z(B[i])));
+  const checks = REG.map((name, i) => {
+    let got = Z(0);
+    for (let j = 0; j < N; j++) got = got.add(x[j].mul(Z(A[i][j])));
+    return { name: name, got: got, need: B[i] };
+  });
+  return { steps: steps, x: x, Z: best, duals: duals, W: W, checks: checks };
+}
+
+const RESULT = solve();
+
+/* ------------------------------------------------------------------ drawing */
+function tableauHTML(step, showPivot) {
+  let h = '<table><thead><tr><th>Basis</th>';
+  for (const c of COLS) h += "<th>" + c + "</th>";
+  h += "<th>RHS</th></tr></thead><tbody>";
+  for (let i = 0; i <= M; i++) {
+    const name = i < M ? step.basis[i] : "Z'";
+    h += '<tr><td class="b">' + name + "</td>";
+    for (let j = 0; j < step.rows[i].length; j++) {
+      const v = step.rows[i][j];
+      let cls = "";
+      if (showPivot && step.out !== null && i === step.out && j === step.enter) cls = "pv";
+      else if (j === step.rows[i].length - 1 && v.isNeg()) cls = "neg";
+      h += '<td class="' + cls + '">' + v.str() + "</td>";
+    }
+    h += "</tr>";
+  }
+  return h + "</tbody></table>";
+}
+
+function noteHTML(step, number) {
+  if (step.out === null) {
+    return '<div class="note"><b>Table ' + number + ":</b> every right-hand side is non-negative, so this is the best plan.</div>";
+  }
+  const ratios = step.ratios.map(r => r.name + ": " + r.ratio.str()).join(", ");
+  return '<div class="note"><b>Table ' + number + ":</b> " + step.basis[step.out] +
+    " leaves (RHS = " + step.rows[step.out][step.rows[step.out].length - 1].str() + "); ratios " + ratios +
+    "; " + COLS[step.enter] + " enters; pivot " + step.rows[step.out][step.enter].str() + ".</div>";
+}
+
+function answerHTML() {
+  const r = RESULT;
+  let h = '<h3>The best plan</h3><table><thead><tr><th>Vehicle</th><th>Trips per week</th></tr></thead><tbody>';
+  for (let j = 0; j < N; j++) h += "<tr><td>" + VEH[j] + "</td><td class=\"big\">" + r.x[j].str() + "</td></tr>";
+  h += "</tbody></table>";
+  h += '<p class="big">Minimum weekly cost <b>Z = ' + r.Z.str() + "</b> hundred EGP, that is " +
+       r.Z.mul(Z(100)).str() + " EGP.</p>";
+  h += "<table><thead><tr><th>Region</th><th>Pallets delivered</th><th>Minimum</th><th>Enough?</th></tr></thead><tbody>";
+  for (const c of r.checks) h += "<tr><td>" + c.name + "</td><td>" + c.got.str() + "</td><td>" + c.need +
+    "</td><td>" + (c.got.val() >= c.need ? "yes" : "no") + "</td></tr>";
+  h += "</tbody></table>";
+  h += "<table><thead><tr><th>Region</th><th>Dual value</th><th>Cost of one extra pallet</th></tr></thead><tbody>";
+  for (let i = 0; i < M; i++) h += "<tr><td>" + REG[i] + "</td><td>" + r.duals[i].str() +
+    "</td><td>about " + Math.round(r.duals[i].val() * 100) + " EGP</td></tr>";
+  h += "</tbody></table>";
+  h += '<p>Dual objective <b>W = ' + r.W.str() + "</b>, and Z = W, so the plan is the cheapest one.</p>";
+  return h;
+}
+
+/* ------------------------------------------------------------------ interaction */
+const board = document.getElementById("board");
+const answer = document.getElementById("answer");
+const label = document.getElementById("stepLabel");
+const btnNext = document.getElementById("next");
+const btnAll = document.getElementById("all");
+const btnReset = document.getElementById("reset");
+let at = 0;
+
+function drawOne() {
+  const step = RESULT.steps[at];
+  const number = at + 1;
+  board.innerHTML = noteHTML(step, number) + tableauHTML(step, true);
+  label.textContent = "Step " + number + " of " + RESULT.steps.length;
+  answer.className = at === RESULT.steps.length - 1 ? "answer" : "answer hidden";
+  btnNext.disabled = at >= RESULT.steps.length - 1;
+}
+
+function drawAll() {
+  let h = "";
+  RESULT.steps.forEach((step, k) => {
+    h += noteHTML(step, k + 1) + tableauHTML(step, true);
+  });
+  board.innerHTML = h;
+  label.textContent = "All " + RESULT.steps.length + " tableaus";
+  answer.className = "answer";
+  btnNext.disabled = true;
+}
+
+answer.innerHTML = answerHTML();
+btnNext.onclick = () => { if (at < RESULT.steps.length - 1) { at++; drawOne(); } };
+btnAll.onclick = () => { drawAll(); };
+btnReset.onclick = () => { at = 0; drawOne(); };
+drawOne();
+</script>
+</body>
+</html>
